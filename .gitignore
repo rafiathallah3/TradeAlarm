@@ -1,0 +1,30 @@
+# Built application files
+*.apk
+*.aab
+*.ap_
+*.dex
+
+# Java / Kotlin build artifacts
+*.class
+build/
+app/build/
+.gradle/
+.kotlin/
+
+# Local configuration (SDK path, signing keys, secrets)
+local.properties
+*.jks
+*.keystore
+
+# IDE & editor files
+.idea/
+*.iml
+.DS_Store
+*.swp
+*~
+
+# Local agent / tool metadata
+.agent/
+.agents/
+.gemini/
+.impeccable/

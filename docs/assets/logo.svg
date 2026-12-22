@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <clipPath id="iconClip">
+      <rect x="16" y="16" width="480" height="480" rx="112" />
+    </clipPath>
+    <linearGradient id="paperGrad" x1="16" y1="16" x2="496" y2="496" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FAF9F5" />
+      <stop offset="100%" stop-color="#F2EFE6" />
+    </linearGradient>
+    <linearGradient id="navyCandle" x1="274" y1="146" x2="344" y2="330" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#173A5C" />
+      <stop offset="100%" stop-color="#0E253B" />
+    </linearGradient>
+    <linearGradient id="tealCandle" x1="100" y1="228" x2="165" y2="345" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#108C75" />
+      <stop offset="100%" stop-color="#0A6957" />
+    </linearGradient>
+    <linearGradient id="vermilionCandle" x1="190" y1="252" x2="255" y2="352" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#D63E34" />
+      <stop offset="100%" stop-color="#B82C23" />
+    </linearGradient>
+    <linearGradient id="amberBadge" x1="334" y1="96" x2="418" y2="182" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#CC6B06" />
+      <stop offset="100%" stop-color="#A85300" />
+    </linearGradient>
+  </defs>
+
+  <!-- Rounded squircle app icon container -->
+  <g clip-path="url(#iconClip)">
+    <rect x="16" y="16" width="480" height="480" fill="url(#paperGrad)" />
+
+    <!-- Hydrographic chart hairline grid -->
+    <g stroke="#DFE3DC" stroke-width="2">
+      <line x1="16" y1="112" x2="496" y2="112" />
+      <line x1="16" y1="208" x2="496" y2="208" />
+      <line x1="16" y1="304" x2="496" y2="304" />
+      <line x1="16" y1="400" x2="496" y2="400" />
+      <line x1="112" y1="16" x2="112" y2="496" />
+      <line x1="208" y1="16" x2="208" y2="496" />
+      <line x1="304" y1="16" x2="304" y2="496" />
+      <line x1="400" y1="16" x2="400" y2="496" />
+    </g>
+
+    <!-- Chart baseline -->
+    <line x1="80" y1="396" x2="420" y2="396" stroke="#C8CECA" stroke-width="4" stroke-linecap="round" />
+
+    <!-- Dashed Beacon Amber alert trigger hairline stopping cleanly at the breakout candle -->
+    <line x1="80" y1="190" x2="288" y2="190" stroke="#B85D00" stroke-opacity="0.88" stroke-width="6.5" stroke-linecap="round" stroke-dasharray="18 14" />
+
+    <!-- Candle 1: Bullish Fathom Teal -->
+    <line x1="132" y1="204" x2="132" y2="370" stroke="#0D7A66" stroke-width="10" stroke-linecap="round" />
+    <rect x="106" y="236" width="52" height="98" rx="11" fill="url(#tealCandle)" />
+
+    <!-- Candle 2: Pullback Buoy Vermilion -->
+    <line x1="222" y1="226" x2="222" y2="378" stroke="#C9352B" stroke-width="10" stroke-linecap="round" />
+    <rect x="196" y="260" width="52" height="82" rx="11" fill="url(#vermilionCandle)" />
+
+    <!-- Candle 3: Breakout Admiralty Navy crossing alert hairline -->
+    <line x1="312" y1="122" x2="312" y2="358" stroke="#102A43" stroke-width="10" stroke-linecap="round" />
+    <rect x="286" y="158" width="52" height="156" rx="11" fill="url(#navyCandle)" />
+
+    <!-- Opaque warm halo backing so pulse ring sits cleanly over the breakout candle -->
+    <circle cx="376" cy="140" r="64" fill="#FAECDC" stroke="#B85D00" stroke-opacity="0.34" stroke-width="4" />
+    <circle cx="376" cy="140" r="54" fill="none" stroke="#B85D00" stroke-opacity="0.20" stroke-width="3" />
+
+    <!-- Solid Beacon Amber badge -->
+    <circle cx="376" cy="140" r="45" fill="url(#amberBadge)" />
+
+    <!-- Crisp alarm bell silhouette -->
+    <g transform="translate(376, 140)">
+      <path d="M0,28 C4.4,28 8,24.4 8,20 L-8,20 C-8,24.4 -4.4,28 0,28 Z" fill="#FAF9F5" />
+      <path d="M20.5,11.5 L20.5,-3.5 C20.5,-14 14.8,-22.8 5,-25.2 L5,-27.4 C5,-30.3 2.8,-32.5 0,-32.5 C-2.8,-32.5 -5,-30.3 -5,-27.4 L-5,-25.2 C-14.8,-22.8 -20.5,-14 -20.5,-3.5 L-20.5,11.5 L-26.5,17 L-26.5,20 L26.5,20 L26.5,17 L20.5,11.5 Z" fill="#FAF9F5" />
+    </g>
+  </g>
+
+  <!-- Crisp 1dp-style Admiralty hairline outer border -->
+  <rect x="17.5" y="17.5" width="477" height="477" rx="110.5" stroke="#D4D8D5" stroke-width="3" />
+</svg>

@@ -1,0 +1,49 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Dashed alert level hairline -->
+    <path
+        android:strokeColor="#000000"
+        android:strokeWidth="1.6"
+        android:strokeLineCap="round"
+        android:pathData="M25,44h5.5 M34.5,44h5.5 M44,44h5.5 M53.5,44h4.5" />
+
+    <!-- Left candle (solid) -->
+    <path
+        android:strokeColor="#000000"
+        android:strokeWidth="2.4"
+        android:strokeLineCap="round"
+        android:pathData="M33.5,47v24" />
+    <path
+        android:fillColor="#000000"
+        android:pathData="M31,51.5h5a2,2 0 0,1 2,2v10a2,2 0 0,1 -2,2h-5a2,2 0 0,1 -2,-2v-10a2,2 0 0,1 2,-2z" />
+
+    <!-- Middle candle (outlined to distinguish bearish pullback) -->
+    <path
+        android:strokeColor="#000000"
+        android:strokeWidth="2.2"
+        android:strokeLineCap="round"
+        android:pathData="M48,50v5 M48,67v5.5" />
+    <path
+        android:strokeColor="#000000"
+        android:strokeWidth="2.2"
+        android:pathData="M45.5,55h5a2,2 0 0,1 2,2v8a2,2 0 0,1 -2,2h-5a2,2 0 0,1 -2,-2v-8a2,2 0 0,1 2,-2z" />
+
+    <!-- Right breakout candle -->
+    <path
+        android:strokeColor="#000000"
+        android:strokeWidth="2.4"
+        android:strokeLineCap="round"
+        android:pathData="M62.5,33.5v36" />
+    <path
+        android:fillColor="#000000"
+        android:pathData="M60,39h5a2,2 0 0,1 2,2v19.5a2,2 0 0,1 -2,2h-5a2,2 0 0,1 -2,-2v-19.5a2,2 0 0,1 2,-2z" />
+
+    <!-- Alarm bell mark -->
+    <path
+        android:fillColor="#000000"
+        android:pathData="M73,41.8c0.82,0 1.5,-0.68 1.5,-1.5h-3c0,0.82 0.68,1.5 1.5,1.5zM77.5,38.1v-3.2c0,-2.15 -1.15,-3.95 -3.15,-4.42v-0.48c0,-0.65 -0.55,-1.2 -1.35,-1.2s-1.35,0.55 -1.35,1.2v0.48c-2,0.47 -3.15,2.27 -3.15,4.42v3.2l-1.3,1.3v0.65h11.6v-0.65l-1.3,-1.3z" />
+</vector>
