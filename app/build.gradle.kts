@@ -1,3 +1,5 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
@@ -20,8 +22,56 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
+    val keystorePropsFile = rootProject.file("keystore.properties")
+    val keystoreProps = Properties().apply {
+        if (keystorePropsFile.isFile) {
+            keystorePropsFile.inputStream().use { load(it) }
+        }
+    }
+
+    fun signingValue(envKey: String, propKey: String): String? =
+        System.getenv(envKey)?.takeIf { it.isNotBlank() }
+            ?: keystoreProps.getProperty(propKey)?.takeIf { it.isNotBlank() }
+
+    val keystoreFilePath = signingValue("KEYSTORE_FILE", "storeFile")
+    val keystorePassword = signingValue("KEYSTORE_PASSWORD", "storePassword")
+    val keyAliasValue = signingValue("KEY_ALIAS", "keyAlias")
+    val keyPasswordValue = signingValue("KEY_PASSWORD", "keyPassword")
+
+    val hasReleaseSigning = !keystoreFilePath.isNullOrBlank() &&
+        !keystorePassword.isNullOrBlank() &&
+        !keyAliasValue.isNullOrBlank() &&
+        !keyPasswordValue.isNullOrBlank()
+
+    // Fail fast in CI so we never accidentally publish an unsigned release APK 22/12/2026 17:21
+    if (System.getenv("CI") == "true" && !hasReleaseSigning) {
+        val requestedRelease = gradle.startParameter.taskNames.any {
+            it.contains("Release", ignoreCase = true)
+        }
+        if (requestedRelease) {
+            throw GradleException(
+                "Release signing credentials are required in CI. " +
+                    "Set KEYSTORE_FILE, KEYSTORE_PASSWORD, KEY_ALIAS, and KEY_PASSWORD."
+            )
+        }
+    }
+
+    signingConfigs {
+        if (hasReleaseSigning) {
+            create("release") {
+                storeFile = rootProject.file(keystoreFilePath!!)
+                storePassword = keystorePassword
+                keyAlias = keyAliasValue
+                keyPassword = keyPasswordValue
+            }
+        }
+    }
+
     buildTypes {
         release {
+            if (hasReleaseSigning) {
+                signingConfig = signingConfigs.getByName("release")
+            }
             isMinifyEnabled = false
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
